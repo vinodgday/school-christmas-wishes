@@ -1106,12 +1106,26 @@ button:focus-visible,
   overflow: hidden;
 }
 
+#galleryModal {
+  z-index: 1060;
+}
+
+.modal-backdrop {
+  z-index: 1050;
+  background-color: var(--xmas-black);
+}
+
+.modal-backdrop.show {
+  opacity: 0.82;
+}
+
 .festive-modal-content {
   background: var(--xmas-surface-2);
   color: var(--xmas-white);
   border: 1px solid var(--xmas-white-22);
   border-radius: 22px;
   overflow: hidden;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.88);
 }
 
 .festive-modal-header,
@@ -1120,10 +1134,47 @@ button:focus-visible,
   background: var(--xmas-black);
 }
 
+.modal-counter-pill {
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: var(--xmas-surface-2);
+  border: 1px solid var(--xmas-white-22);
+  color: var(--xmas-white-85);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.festive-modal-close {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--xmas-surface-2);
+  color: var(--xmas-white);
+  border: 1px solid var(--xmas-white-22);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.25s var(--ease-silk), border-color 0.25s var(--ease-silk), transform 0.25s var(--ease-silk);
+}
+
+.festive-modal-close:hover {
+  background: var(--xmas-red);
+  border-color: var(--xmas-white);
+  transform: scale(1.06);
+}
+
+.modal-nav-btn {
+  min-width: 84px;
+  min-height: 44px;
+  padding: 0.45rem 0.95rem;
+}
+
 .gallery-modal-img {
   max-height: 68vh;
   width: 100%;
   object-fit: contain;
+  user-select: none;
 }
 
 /* ==========================================================================

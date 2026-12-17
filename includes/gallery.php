@@ -49,30 +49,4 @@
             <?php endforeach; ?>
         </div>
     </div>
-
-    <!-- Bootstrap 5 Accessible Photo Lightbox Modal -->
-    <div class="modal fade" id="galleryModal" tabindex="-1" aria-labelledby="galleryModalTitle" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered modal-lg">
-            <div class="modal-content festive-modal-content">
-                <div class="modal-header festive-modal-header">
-                    <h3 class="modal-title h5 mb-0" id="galleryModalTitle">School Memory</h3>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close photograph"></button>
-                </div>
-                <div class="modal-body p-0 position-relative bg-black text-center">
-                    <img id="galleryModalImg" src="" alt="" class="img-fluid gallery-modal-img">
-                </div>
-                <div class="modal-footer festive-modal-footer justify-content-between align-items-center gap-2">
-                    <p id="galleryModalCaption" class="small mb-0 text-start flex-grow-1"></p>
-                    <div class="d-flex gap-2 flex-shrink-0">
-                        <button type="button" id="galleryPrevBtn" class="btn btn-festive-outline btn-sm" aria-label="Previous photograph">
-                            &#8592; Prev
-                        </button>
-                        <button type="button" id="galleryNextBtn" class="btn btn-festive-outline btn-sm" aria-label="Next photograph">
-                            Next &#8594;
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
 </section>

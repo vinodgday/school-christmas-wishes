@@ -465,8 +465,10 @@
   const galleryButtons = Array.prototype.slice.call(document.querySelectorAll('[data-gallery-index]'));
   const modalEl = document.getElementById('galleryModal');
   const modalTitle = document.getElementById('galleryModalTitle');
+  const modalCounter = document.getElementById('galleryModalCounter');
   const modalImg = document.getElementById('galleryModalImg');
   const modalCaption = document.getElementById('galleryModalCaption');
+  const closeBtn = document.getElementById('galleryCloseBtn');
   const prevBtn = document.getElementById('galleryPrevBtn');
   const nextBtn = document.getElementById('galleryNextBtn');
   let activeGalleryIndex = 0;
@@ -482,6 +484,7 @@
     const caption = item.getAttribute('data-gallery-caption') || '';
 
     if (modalTitle) modalTitle.textContent = title;
+    if (modalCounter) modalCounter.textContent = (activeGalleryIndex + 1) + ' / ' + galleryButtons.length;
     if (modalCaption) modalCaption.textContent = caption;
     if (modalImg) {
       modalImg.onerror = function () {
@@ -494,23 +497,51 @@
   }
 
   if (modalEl && galleryButtons.length) {
+    // Guarantee modal stays directly on <body> above Bootstrap backdrop
+    if (modalEl.parentElement !== document.body) {
+      document.body.appendChild(modalEl);
+    }
+
     galleryButtons.forEach(function (btn, idx) {
       btn.addEventListener('click', function () {
         showGalleryItem(idx);
         if (typeof window.bootstrap !== 'undefined') {
-          if (!bsModal) bsModal = new window.bootstrap.Modal(modalEl);
+          if (!bsModal) bsModal = window.bootstrap.Modal.getOrCreateInstance(modalEl);
           bsModal.show();
         }
       });
     });
 
+    if (closeBtn) {
+      closeBtn.addEventListener('click', function () {
+        if (bsModal) bsModal.hide();
+      });
+    }
     if (prevBtn) prevBtn.addEventListener('click', function () { showGalleryItem(activeGalleryIndex - 1); });
     if (nextBtn) nextBtn.addEventListener('click', function () { showGalleryItem(activeGalleryIndex + 1); });
 
     modalEl.addEventListener('keydown', function (ev) {
       if (ev.key === 'ArrowLeft') showGalleryItem(activeGalleryIndex - 1);
       if (ev.key === 'ArrowRight') showGalleryItem(activeGalleryIndex + 1);
+      if (ev.key === 'Escape' && bsModal) bsModal.hide();
     });
+
+    // Touch swipe support on mobile lightbox image
+    let touchStartX = 0;
+    if (modalImg) {
+      modalImg.addEventListener('touchstart', function (ev) {
+        if (ev.changedTouches && ev.changedTouches[0]) {
+          touchStartX = ev.changedTouches[0].clientX;
+        }
+      }, { passive: true });
+      modalImg.addEventListener('touchend', function (ev) {
+        if (!ev.changedTouches || !ev.changedTouches[0]) return;
+        const dx = ev.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 42) {
+          showGalleryItem(dx > 0 ? activeGalleryIndex - 1 : activeGalleryIndex + 1);
+        }
+      }, { passive: true });
+    }
   }
 
   // ========================================================================

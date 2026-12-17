@@ -27,6 +27,7 @@ if (PHP_SAPI !== 'cli' && !headers_sent()) {
 
     <?php include __DIR__ . '/includes/footer.php'; ?>
     <?php include __DIR__ . '/includes/audio-player.php'; ?>
+    <?php include __DIR__ . '/includes/gallery-modal.php'; ?>
     <?php include __DIR__ . '/includes/scripts.php'; ?>
 </body>
 </html>
