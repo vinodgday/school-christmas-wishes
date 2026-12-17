@@ -1,0 +1,1349 @@
+/* ==========================================================================
+   Mount Carmel School — Christmas Wishes
+   STRICT 4-COLOUR PALETTE ONLY:
+   1. Christmas Red   (#C8102E, #8B0015, #E61938)
+   2. Christmas Green (#0F6B35, #073B1C, #198F49)
+   3. Black           (#000000, #0A0A0A, #111111)
+   4. White           (#FFFFFF)
+   Zero gold, yellow, amber, blue, brown, or off-palette tints.
+   ========================================================================== */
+
+:root {
+  --xmas-red: #C8102E;
+  --xmas-red-deep: #8B0015;
+  --xmas-red-glow: #E61938;
+
+  --xmas-green: #0F6B35;
+  --xmas-green-deep: #073B1C;
+  --xmas-green-glow: #198F49;
+
+  --xmas-black: #000000;
+  --xmas-surface: #0A0A0A;
+  --xmas-surface-2: #111111;
+
+  --xmas-white: #FFFFFF;
+  --xmas-white-85: rgba(255, 255, 255, 0.85);
+  --xmas-white-65: rgba(255, 255, 255, 0.65);
+  --xmas-white-22: rgba(255, 255, 255, 0.22);
+  --xmas-white-12: rgba(255, 255, 255, 0.12);
+  --xmas-white-06: rgba(255, 255, 255, 0.06);
+
+  --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Override ALL Bootstrap 5 defaults to eliminate Bootstrap blue */
+  --bs-primary: #C8102E;
+  --bs-primary-rgb: 200, 16, 46;
+  --bs-secondary: #0F6B35;
+  --bs-secondary-rgb: 15, 107, 53;
+  --bs-success: #198F49;
+  --bs-success-rgb: 25, 143, 73;
+  --bs-info: #FFFFFF;
+  --bs-info-rgb: 255, 255, 255;
+  --bs-body-bg: #000000;
+  --bs-body-color: #FFFFFF;
+  --bs-link-color: #FFFFFF;
+  --bs-link-hover-color: #E61938;
+  --bs-border-color: rgba(255, 255, 255, 0.18);
+  --bs-focus-ring-color: rgba(255, 255, 255, 0.45);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  background-color: var(--xmas-black);
+}
+
+body.christmas-body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(15, 107, 53, 0.18) 0%, rgba(0, 0, 0, 0) 58%),
+    radial-gradient(circle at 18% 36%, rgba(200, 16, 46, 0.14) 0%, rgba(0, 0, 0, 0) 52%),
+    var(--xmas-black);
+  color: var(--xmas-white);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  line-height: 1.65;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Accessible Skip Link & Crisp White Focus Outlines */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 2000;
+  padding: 0.75rem 1.25rem;
+  background: var(--xmas-red);
+  color: var(--xmas-white);
+  border: 2px solid var(--xmas-white);
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: top 0.25s var(--ease-silk);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--xmas-white);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px rgba(200, 16, 46, 0.45);
+}
+
+/* Falling Snow Canvas & Floating Ornaments */
+.snow-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.floating-elements {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.float-ornament {
+  position: absolute;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.22));
+}
+
+.float-pos-1 { top: 15%; left: 5%; }
+.float-pos-2 { top: 26%; right: 6%; }
+.float-pos-3 { bottom: 18%; left: 4%; }
+.float-pos-4 { top: 56%; left: 10%; }
+.float-pos-5 { bottom: 22%; right: 7%; }
+
+.page-main {
+  position: relative;
+  z-index: 4;
+  overflow-x: clip;
+}
+
+/* ==========================================================================
+   Header & Top Garland Lights
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--xmas-white-12);
+}
+
+.top-garland-wrap {
+  width: 100%;
+  height: 36px;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0) 100%);
+}
+
+.top-garland-svg {
+  width: 100%;
+  height: 44px;
+  display: block;
+}
+
+.garland-bulb-group .bulb-core,
+.garland-bulb-group .bulb-halo {
+  will-change: opacity, transform;
+}
+
+.school-navbar {
+  padding-top: 0.35rem;
+  padding-bottom: 0.65rem;
+}
+
+.school-brand {
+  text-decoration: none;
+  min-height: 44px;
+}
+
+.brand-crest-wrap {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  padding: 3px;
+  background: var(--xmas-white);
+  border: 2px solid var(--xmas-red);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 0 14px rgba(200, 16, 46, 0.45);
+}
+
+.brand-crest-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+.brand-name {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(0.95rem, 2.2vw, 1.15rem);
+  font-weight: 700;
+  color: var(--xmas-white);
+  line-height: 1.15;
+}
+
+.brand-sub {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--xmas-white-65);
+}
+
+.festive-nav-link {
+  color: var(--xmas-white-85) !important;
+  font-size: 0.92rem;
+  font-weight: 500;
+  padding: 0.55rem 0.9rem !important;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  transition: color 0.3s var(--ease-silk), background-color 0.3s var(--ease-silk);
+}
+
+.festive-nav-link:hover,
+.festive-nav-link:focus-visible {
+  color: var(--xmas-white) !important;
+  background-color: rgba(200, 16, 46, 0.25);
+}
+
+.festive-toggler {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--xmas-white-22);
+  border-radius: 12px;
+  padding: 0.45rem 0.6rem;
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  background: var(--xmas-surface-2);
+}
+
+.festive-toggler:focus {
+  box-shadow: 0 0 0 3px rgba(200, 16, 46, 0.5);
+}
+
+.toggler-line {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--xmas-white);
+  border-radius: 2px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--xmas-green-glow);
+  box-shadow: 0 0 8px var(--xmas-green-glow);
+}
+
+/* ==========================================================================
+   Buttons & Badges (Strict 4-Colour System)
+   ========================================================================== */
+.btn-christmas-red,
+.btn-christmas-green,
+.btn-festive-outline,
+.btn-tree-pill {
+  min-height: 46px;
+  border-radius: 999px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.35s var(--ease-silk), box-shadow 0.35s var(--ease-silk), background-color 0.35s var(--ease-silk), border-color 0.35s var(--ease-silk);
+}
+
+.btn-christmas-red {
+  background: linear-gradient(135deg, var(--xmas-red-glow) 0%, var(--xmas-red) 55%, var(--xmas-red-deep) 100%);
+  color: var(--xmas-white);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  box-shadow: 0 10px 26px rgba(200, 16, 46, 0.42);
+}
+
+.btn-christmas-red:hover,
+.btn-christmas-red:active {
+  color: var(--xmas-white);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(230, 25, 56, 0.56);
+}
+
+.btn-christmas-green {
+  background: linear-gradient(135deg, var(--xmas-green-glow) 0%, var(--xmas-green) 55%, var(--xmas-green-deep) 100%);
+  color: var(--xmas-white);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 10px 26px rgba(15, 107, 53, 0.42);
+}
+
+.btn-christmas-green:hover,
+.btn-christmas-green:active {
+  color: var(--xmas-white);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(25, 143, 73, 0.55);
+}
+
+.btn-festive-outline {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--xmas-white);
+  border: 1px solid var(--xmas-white-22);
+}
+
+.btn-festive-outline:hover,
+.btn-festive-outline:active {
+  color: var(--xmas-white);
+  background: rgba(255, 255, 255, 0.14);
+  border-color: var(--xmas-white);
+  transform: translateY(-2px);
+}
+
+.festive-badge {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.42rem 0.95rem;
+  border-radius: 999px;
+}
+
+.festive-badge-red {
+  background: rgba(200, 16, 46, 0.24);
+  color: var(--xmas-white);
+  border: 1px solid var(--xmas-red-glow);
+}
+
+.festive-badge-green {
+  background: rgba(15, 107, 53, 0.28);
+  color: var(--xmas-white);
+  border: 1px solid var(--xmas-green-glow);
+}
+
+.festive-badge-white {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--xmas-white);
+  border: 1px solid var(--xmas-white-65);
+}
+
+/* ==========================================================================
+   Hero Stage & Animated Christmas Tree
+   ========================================================================== */
+.hero-section {
+  min-height: calc(100vh - 96px);
+  padding-top: 1.5rem;
+  padding-bottom: 3rem;
+  overflow: hidden;
+}
+
+.hero-radial-backdrop {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 72% 45%, rgba(15, 107, 53, 0.26) 0%, rgba(0, 0, 0, 0) 50%),
+    radial-gradient(circle at 24% 62%, rgba(200, 16, 46, 0.18) 0%, rgba(0, 0, 0, 0) 48%);
+  pointer-events: none;
+}
+
+.tree-stage {
+  position: relative;
+  max-width: 420px;
+  width: 100%;
+}
+
+.tree-glow-ring {
+  position: absolute;
+  inset: 10% 8% 12%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(25, 143, 73, 0.3) 0%, rgba(200, 16, 46, 0.12) 48%, rgba(0, 0, 0, 0) 74%);
+  filter: blur(22px);
+  pointer-events: none;
+}
+
+.christmas-tree-svg {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-height: 500px;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.72));
+}
+
+.tree-star-trigger {
+  cursor: pointer;
+  transform-origin: 210px 42px;
+  outline: none;
+}
+
+.tree-star-trigger:focus-visible {
+  outline: none;
+  filter: drop-shadow(0 0 14px #FFFFFF);
+}
+
+.tree-bulb-core,
+.tree-bulb-halo,
+.tree-bauble {
+  will-change: transform, opacity;
+}
+
+.btn-tree-pill {
+  min-height: 44px;
+  padding: 0.45rem 1rem;
+  background: rgba(17, 17, 17, 0.88);
+  color: var(--xmas-white);
+  border: 1px solid var(--xmas-white-22);
+  font-size: 0.84rem;
+  gap: 0.55rem;
+}
+
+.btn-tree-pill:hover {
+  color: var(--xmas-white);
+  border-color: var(--xmas-white);
+  background: rgba(200, 16, 46, 0.25);
+}
+
+.light-pill-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--xmas-red-glow);
+  box-shadow: 0 0 10px var(--xmas-red-glow);
+}
+
+.tree-hint-text {
+  font-size: 0.8rem;
+  color: var(--xmas-white-65);
+}
+
+.school-hero-pill {
+  padding: 0.4rem 0.95rem 0.4rem 0.45rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--xmas-white-22);
+}
+
+.hero-pill-logo {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--xmas-white);
+  padding: 2px;
+  object-fit: contain;
+}
+
+.school-pill-name {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--xmas-white);
+}
+
+.hero-script-eyebrow {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(1.85rem, 4.5vw, 2.65rem);
+  color: var(--xmas-red-glow);
+  line-height: 1.1;
+  text-shadow: 0 2px 18px rgba(230, 25, 56, 0.45);
+}
+
+.hero-headline {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 800;
+  font-size: clamp(2.15rem, 5.4vw, 3.85rem);
+  line-height: 1.12;
+  color: var(--xmas-white);
+  letter-spacing: -0.01em;
+}
+
+.hero-subheadline {
+  font-size: clamp(1rem, 2.2vw, 1.16rem);
+  color: var(--xmas-white-85);
+  max-width: 54ch;
+}
+
+.meta-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.84rem;
+  color: var(--xmas-white-65);
+}
+
+.chip-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.chip-red { background: var(--xmas-red-glow); }
+.chip-green { background: var(--xmas-green-glow); }
+.chip-white { background: var(--xmas-white); }
+
+/* ==========================================================================
+   Section Typography & Greeting Heirloom Card
+   ========================================================================== */
+.section-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(1.75rem, 4vw, 2.7rem);
+  color: var(--xmas-white);
+  line-height: 1.2;
+}
+
+.section-subtitle {
+  color: var(--xmas-white-65);
+  max-width: 60ch;
+  font-size: clamp(0.96rem, 1.9vw, 1.08rem);
+}
+
+.greeting-section {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(15, 107, 53, 0.09) 50%, rgba(0, 0, 0, 0) 100%);
+}
+
+.heirloom-card {
+  position: relative;
+  max-width: 860px;
+  padding: clamp(1.4rem, 4vw, 3rem);
+  background: linear-gradient(160deg, var(--xmas-surface-2) 0%, var(--xmas-black) 100%);
+  border: 1px solid var(--xmas-white-22);
+  border-radius: 26px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.heirloom-inner {
+  padding: clamp(1rem, 3vw, 2.1rem);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.holly-corner {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.holly-tl { top: 10px; left: 10px; }
+.holly-tr { top: 10px; right: 10px; transform: scaleX(-1); }
+.holly-bl { bottom: 10px; left: 10px; transform: scaleY(-1); }
+.holly-br { bottom: 10px; right: 10px; transform: scale(-1); }
+
+.crest-medallion {
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  background: var(--xmas-white);
+  border: 3px solid var(--xmas-red);
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 22px rgba(200, 16, 46, 0.35);
+}
+
+.crest-medallion img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+.title-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  max-width: 240px;
+}
+
+.title-divider span {
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, transparent, var(--xmas-white-65), transparent);
+}
+
+.greeting-quote {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.12rem, 2.4vw, 1.48rem);
+  line-height: 1.65;
+  color: var(--xmas-white);
+  max-width: 54ch;
+}
+
+.greeting-signoff {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--xmas-white-65);
+  letter-spacing: 0.02em;
+}
+
+/* Community Cards */
+.community-card {
+  padding: 1.5rem;
+  border-radius: 20px;
+  background: var(--xmas-surface-2);
+  border: 1px solid var(--xmas-white-12);
+  transition: transform 0.4s var(--ease-silk), border-color 0.4s var(--ease-silk), box-shadow 0.4s var(--ease-silk);
+}
+
+.community-card:hover {
+  transform: translateY(-4px);
+}
+
+.community-accent-red:hover {
+  border-color: var(--xmas-red-glow);
+  box-shadow: 0 14px 32px rgba(200, 16, 46, 0.25);
+}
+
+.community-accent-green:hover {
+  border-color: var(--xmas-green-glow);
+  box-shadow: 0 14px 32px rgba(15, 107, 53, 0.25);
+}
+
+.community-accent-white:hover {
+  border-color: var(--xmas-white-65);
+  box-shadow: 0 14px 32px rgba(255, 255, 255, 0.14);
+}
+
+.community-icon-box {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.community-accent-red .community-icon-box {
+  background: rgba(200, 16, 46, 0.2);
+  color: var(--xmas-red-glow);
+  border: 1px solid rgba(230, 25, 56, 0.45);
+}
+
+.community-accent-green .community-icon-box {
+  background: rgba(15, 107, 53, 0.24);
+  color: var(--xmas-green-glow);
+  border: 1px solid rgba(25, 143, 73, 0.5);
+}
+
+.community-accent-white .community-icon-box {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--xmas-white);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.community-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--xmas-white);
+}
+
+.community-text {
+  font-size: 0.94rem;
+  color: var(--xmas-white-65);
+}
+
+/* ==========================================================================
+   Interactive Gift Boxes
+   ========================================================================== */
+.gifts-section {
+  background: radial-gradient(circle at 50% 35%, rgba(200, 16, 46, 0.1) 0%, rgba(0, 0, 0, 0) 62%);
+}
+
+.gift-progress-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.5rem 1.05rem;
+  min-height: 44px;
+  border-radius: 999px;
+  background: var(--xmas-surface-2);
+  border: 1px solid var(--xmas-white-22);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--xmas-white);
+}
+
+.progress-star {
+  color: var(--xmas-red-glow);
+}
+
+.gift-slot {
+  position: relative;
+  min-height: 318px;
+  padding: 1.25rem;
+  border-radius: 22px;
+  background: var(--xmas-surface);
+  border: 1px solid var(--xmas-white-12);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  transition: border-color 0.4s var(--ease-silk), box-shadow 0.4s var(--ease-silk);
+}
+
+.gift-slot.is-opened {
+  border-color: var(--xmas-white-65);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+}
+
+.gift-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.burst-particle {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.gift-message-panel {
+  position: relative;
+  z-index: 3;
+  padding: 1rem;
+  margin-bottom: 0.75rem;
+  border-radius: 16px;
+  background: var(--xmas-surface-2);
+  border: 1px solid var(--xmas-white-22);
+  text-align: center;
+  opacity: 0;
+  transform: translateY(18px) scale(0.96);
+  pointer-events: none;
+  display: none;
+}
+
+.gift-slot.is-opened .gift-message-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  flex: 1 1 auto;
+  pointer-events: auto;
+}
+
+.gift-reveal-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: var(--xmas-red);
+  color: var(--xmas-white);
+  margin-bottom: 0.45rem;
+}
+
+.gift-reveal-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--xmas-white);
+  margin-bottom: 0.35rem;
+}
+
+.gift-reveal-text {
+  font-size: 0.87rem;
+  color: var(--xmas-white-85);
+  margin-bottom: 0.55rem;
+}
+
+.gift-reveal-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--xmas-white);
+  border-top: 1px solid var(--xmas-white-22);
+  padding-top: 0.35rem;
+}
+
+.gift-box-btn {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  min-height: 220px;
+  padding: 0.75rem 0.5rem 0.25rem;
+  background: transparent;
+  border: 0;
+  color: var(--xmas-white);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.9rem;
+  cursor: pointer;
+}
+
+.gift-slot.is-opened .gift-box-btn {
+  min-height: 86px;
+  padding-top: 0.25rem;
+}
+
+.gift-stage-visual {
+  position: relative;
+  width: 146px;
+  height: 132px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  transition: transform 0.4s var(--ease-silk);
+}
+
+.gift-box-btn:hover .gift-stage-visual {
+  transform: translateY(-4px);
+}
+
+.gift-slot.is-opened .gift-stage-visual {
+  height: 58px;
+  transform: scale(0.72);
+}
+
+.gift-slot.is-opened .gift-lid {
+  pointer-events: none;
+}
+
+.gift-lid {
+  position: relative;
+  width: 154px;
+  height: 30px;
+  z-index: 3;
+  transform-origin: 18% 100%;
+  will-change: transform;
+}
+
+.gift-lid-band {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px 10px 4px 4px;
+  border: 2px solid var(--xmas-white);
+}
+
+.gift-bow {
+  position: absolute;
+  top: -19px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 58px;
+  height: 24px;
+}
+
+.bow-loop {
+  position: absolute;
+  top: 2px;
+  width: 24px;
+  height: 18px;
+  border-radius: 50% 50% 10% 50%;
+  border: 2px solid var(--xmas-white);
+}
+
+.bow-left {
+  left: 2px;
+  transform: rotate(-18deg);
+}
+
+.bow-right {
+  right: 2px;
+  border-radius: 50% 50% 50% 10%;
+  transform: rotate(18deg);
+}
+
+.bow-knot {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--xmas-white);
+}
+
+.gift-body {
+  position: relative;
+  width: 138px;
+  height: 98px;
+  border-radius: 0 0 14px 14px;
+  border: 2px solid var(--xmas-white);
+  border-top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.gift-ribbon-v {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 18px;
+  transform: translateX(-50%);
+}
+
+.gift-ribbon-h {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 16px;
+  transform: translateY(-50%);
+}
+
+.gift-recipient-tag {
+  position: relative;
+  z-index: 2;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  background: var(--xmas-black);
+  color: var(--xmas-white);
+  border: 1px solid var(--xmas-white);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+/* 4 Distinct Gift Box Themes (Strictly Red, Green, White, Black) */
+.gift-theme-red .gift-lid-band,
+.gift-theme-red .gift-body {
+  background: linear-gradient(155deg, var(--xmas-red-glow), var(--xmas-red-deep));
+}
+.gift-theme-red .gift-ribbon-v,
+.gift-theme-red .gift-ribbon-h,
+.gift-theme-red .bow-loop,
+.gift-theme-red .bow-knot {
+  background: var(--xmas-white);
+}
+
+.gift-theme-green .gift-lid-band,
+.gift-theme-green .gift-body {
+  background: linear-gradient(155deg, var(--xmas-green-glow), var(--xmas-green-deep));
+}
+.gift-theme-green .gift-ribbon-v,
+.gift-theme-green .gift-ribbon-h,
+.gift-theme-green .bow-loop,
+.gift-theme-green .bow-knot {
+  background: var(--xmas-white);
+}
+
+.gift-theme-white .gift-lid-band,
+.gift-theme-white .gift-body {
+  background: var(--xmas-white);
+  border-color: var(--xmas-black);
+}
+.gift-theme-white .gift-ribbon-v,
+.gift-theme-white .gift-ribbon-h,
+.gift-theme-white .bow-loop,
+.gift-theme-white .bow-knot {
+  background: var(--xmas-red);
+}
+
+.gift-theme-black .gift-lid-band,
+.gift-theme-black .gift-body {
+  background: linear-gradient(155deg, #111111, #000000);
+}
+.gift-theme-black .gift-ribbon-v,
+.gift-theme-black .gift-ribbon-h,
+.gift-theme-black .bow-loop,
+.gift-theme-black .bow-knot {
+  background: var(--xmas-green);
+}
+
+.gift-tap-label {
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--xmas-white-85);
+}
+
+.tap-opened-text {
+  display: none;
+  color: var(--xmas-green-glow);
+}
+
+.gift-slot.is-opened .tap-closed-text { display: none; }
+.gift-slot.is-opened .tap-opened-text { display: inline; }
+
+.all-gifts-banner {
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 1.75rem 1.5rem;
+  border-radius: 22px;
+  background: linear-gradient(135deg, rgba(200, 16, 46, 0.25), rgba(15, 107, 53, 0.28));
+  border: 1px solid var(--xmas-white-65);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+}
+
+.banner-star {
+  font-size: 1.25rem;
+  letter-spacing: 0.5rem;
+  color: var(--xmas-white);
+}
+
+.banner-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--xmas-white);
+}
+
+.banner-text {
+  color: var(--xmas-white-85);
+}
+
+/* ==========================================================================
+   Gallery & Lightbox
+   ========================================================================== */
+.gallery-card {
+  padding: 0.7rem;
+  border-radius: 20px;
+  background: var(--xmas-surface-2);
+  border: 1px solid var(--xmas-white-12);
+  color: var(--xmas-white);
+  overflow: hidden;
+  transition: transform 0.45s var(--ease-silk), border-color 0.45s var(--ease-silk), box-shadow 0.45s var(--ease-silk);
+}
+
+.gallery-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--xmas-red-glow);
+  box-shadow: 0 18px 40px rgba(200, 16, 46, 0.22);
+}
+
+.gallery-media-wrap {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: var(--xmas-black);
+}
+
+.gallery-card-featured .gallery-media-wrap {
+  aspect-ratio: 16 / 9;
+}
+
+.gallery-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.65s var(--ease-silk);
+}
+
+.gallery-card:hover .gallery-img {
+  transform: scale(1.045);
+}
+
+.gallery-zoom-pill {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.78);
+  color: var(--xmas-white);
+  border: 1px solid var(--xmas-white-65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gallery-caption-bar {
+  padding: 0.9rem 0.45rem 0.35rem;
+}
+
+.gallery-card-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--xmas-white);
+}
+
+.gallery-card-text {
+  font-size: 0.88rem;
+  color: var(--xmas-white-65);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.festive-modal-content {
+  background: var(--xmas-surface-2);
+  color: var(--xmas-white);
+  border: 1px solid var(--xmas-white-22);
+  border-radius: 22px;
+  overflow: hidden;
+}
+
+.festive-modal-header,
+.festive-modal-footer {
+  border-color: var(--xmas-white-12);
+  background: var(--xmas-black);
+}
+
+.gallery-modal-img {
+  max-height: 68vh;
+  width: 100%;
+  object-fit: contain;
+}
+
+/* ==========================================================================
+   Final Wishes Finale & Footer
+   ========================================================================== */
+.wishes-finale {
+  padding-bottom: 6.5rem !important;
+  background: radial-gradient(circle at 50% 25%, rgba(15, 107, 53, 0.16) 0%, rgba(0, 0, 0, 0) 60%);
+}
+
+.finale-heading {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 800;
+  font-size: clamp(1.9rem, 4.6vw, 3.1rem);
+  max-width: 22ch;
+  color: var(--xmas-white);
+}
+
+.finale-message {
+  color: var(--xmas-white-85);
+  max-width: 58ch;
+  font-size: clamp(1rem, 2vw, 1.15rem);
+}
+
+.pine-horizon {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 110px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.pine-horizon-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.site-footer {
+  position: relative;
+  z-index: 4;
+  background: var(--xmas-black);
+  border-top: 1px solid var(--xmas-white-12);
+}
+
+.footer-logo {
+  border-radius: 50%;
+  background: var(--xmas-white);
+  padding: 3px;
+  border: 2px solid var(--xmas-green);
+  object-fit: contain;
+}
+
+.footer-school-name {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 700;
+  color: var(--xmas-white);
+}
+
+.footer-school-loc,
+.footer-credit {
+  font-size: 0.82rem;
+  color: var(--xmas-white-65);
+}
+
+.footer-link {
+  color: var(--xmas-white);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.footer-link:hover {
+  color: var(--xmas-red-glow);
+}
+
+/* ==========================================================================
+   Floating Music Dock & Live Toast
+   ========================================================================== */
+.music-dock {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 60;
+}
+
+.music-pill-btn {
+  min-height: 50px;
+  padding: 0.45rem 1.05rem 0.45rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(10, 10, 10, 0.92);
+  color: var(--xmas-white);
+  border: 1.5px solid var(--xmas-white-65);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.72), 0 0 22px rgba(200, 16, 46, 0.25);
+  backdrop-filter: blur(12px);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  cursor: pointer;
+  transition: transform 0.35s var(--ease-silk), border-color 0.35s var(--ease-silk), box-shadow 0.35s var(--ease-silk);
+}
+
+.music-pill-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--xmas-white);
+}
+
+.music-pill-btn.is-playing {
+  border-color: var(--xmas-green-glow);
+  box-shadow: 0 12px 34px rgba(15, 107, 53, 0.45);
+}
+
+.music-icon-circle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--xmas-red);
+  color: var(--xmas-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.music-pill-btn.is-playing .music-icon-circle {
+  background: var(--xmas-green);
+}
+
+.music-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 16px;
+}
+
+.music-eq span {
+  width: 3px;
+  height: 5px;
+  border-radius: 2px;
+  background: var(--xmas-white-65);
+  transition: height 0.3s ease;
+}
+
+.music-pill-btn.is-playing .music-eq span {
+  background: var(--xmas-white);
+  animation: eqPulse 0.9s ease-in-out infinite alternate;
+}
+
+.music-pill-btn.is-playing .music-eq span:nth-child(2) { animation-delay: 0.18s; background: var(--xmas-red-glow); }
+.music-pill-btn.is-playing .music-eq span:nth-child(3) { animation-delay: 0.36s; background: var(--xmas-green-glow); }
+.music-pill-btn.is-playing .music-eq span:nth-child(4) { animation-delay: 0.52s; }
+
+@keyframes eqPulse {
+  from { height: 4px; }
+  to   { height: 16px; }
+}
+
+.music-status-text {
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.music-track-name {
+  font-size: 0.7rem;
+  color: var(--xmas-white-65);
+  line-height: 1.1;
+}
+
+.festive-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 5rem;
+  transform: translate(-50%, 16px);
+  z-index: 70;
+  padding: 0.65rem 1.25rem;
+  border-radius: 999px;
+  background: var(--xmas-surface-2);
+  color: var(--xmas-white);
+  border: 1px solid var(--xmas-white-65);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.72);
+  font-size: 0.88rem;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s var(--ease-silk), transform 0.3s var(--ease-silk);
+}
+
+.festive-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (max-width: 575.98px) {
+  .music-dock {
+    right: 0.85rem;
+    bottom: 0.85rem;
+  }
+  .heirloom-card {
+    border-radius: 20px;
+  }
+  .holly-corner {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+/* Respect Reduced Motion Preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
